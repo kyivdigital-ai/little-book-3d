@@ -57,11 +57,17 @@ function Book() {
   )
 
   const isDesktop = viewport.width >= 5.2
-  const baseScale = isDesktop
-    ? Math.min(0.68, viewport.width / 5.9)
-    : Math.min(0.62, viewport.width / 4.7)
-  const baseX = isDesktop ? -0.85 : 0
-  const baseY = isDesktop ? 0 : 0.12
+  // The iframe can be narrow on desktop too; detect the actual touch device.
+  const isPhoneLayout = window.matchMedia('(pointer: coarse)').matches
+    && Math.min(window.screen.width, window.screen.height) <= 850
+  // Increase the mobile model by about 26%, retaining room for rotation.
+  const baseScale = isPhoneLayout
+    ? Math.min(0.80, viewport.width / 3.73, viewport.height / 5.2)
+    : isDesktop
+      ? Math.min(0.68, viewport.width / 5.9)
+      : Math.min(0.62, viewport.width / 4.7)
+  const baseX = isPhoneLayout ? 0 : isDesktop ? -0.85 : 0
+  const baseY = isPhoneLayout ? 0 : isDesktop ? 0 : 0.12
 
   const pageWidth = BOOK.width - BOOK.pageInset * 2
   const pageHeight = BOOK.height - BOOK.pageInset * 2
